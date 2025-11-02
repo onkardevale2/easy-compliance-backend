@@ -1,0 +1,15 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: easy-compliance-backend
+  data:
+    mongodb:
+      database: compliance
+      uri: mongodb+srv://onkardevale:RXurfqcMaSwSOo5y@cluster0.macedbo.mongodb.net/?appName=Cluster0
+      
+
+
+    
+      
