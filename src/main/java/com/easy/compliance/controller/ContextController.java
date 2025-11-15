@@ -7,8 +7,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.easy.compliance.entity.Context;
@@ -31,6 +33,18 @@ public class ContextController {
 	public ResponseEntity<List<Context>> getAllContexts(){
 		return new ResponseEntity<List<Context>>(service.findAll(), HttpStatus.OK);
 	}
+	
+
+	
+	@GetMapping("/map")
+	public ResponseEntity<String> updateContext(@RequestParam("contextId")String contextId,
+			@RequestParam("ruleId")String ruleId){
+		
+		service.updateContext(contextId, ruleId);
+		
+		return new ResponseEntity<String>("Mapping done", HttpStatus.CREATED);
+	}
+	
 	
 	
 }
